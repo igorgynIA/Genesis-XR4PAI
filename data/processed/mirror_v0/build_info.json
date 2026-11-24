@@ -1,0 +1,17 @@
+{
+  "command": "py -3.12 scripts/build_mirror_dataset.py --embspatial data/raw/embspatial/embspatial_bench.json --out data/processed/mirror_v0 --n-lateral 700 --n-control 200 --seed 42",
+  "seed": 42,
+  "n_lateral": 700,
+  "n_control": 200,
+  "dedupe_hamming": 10,
+  "dedupe_hamming_note": "padrão do script (não passado na linha de comando)",
+  "image_format": "PNG (sem perdas)",
+  "input_json": "data/raw/embspatial/embspatial_bench.json",
+  "input_sha256": "f9427218bb69afa218ca075e7efc1ca7a0a2379f87c0b55e4813ca19b9de0fa8",
+  "built_at": "2026-11-24T18:49:49-03:00",
+  "python": "3.12.3",
+  "pillow": "10.3.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "build_script_sha256": "48ee5ec9c0b677383af28fdc18f41474a70609b75324e01bebf9962c22b07466",
+  "notes": "Imagens trocadas de JPEG q95 para PNG para o espelho ser pixel-exato. build_mirror_dataset.py também contém a correção do contador do sim/não (por fonte x relação). Seleção de itens idêntica ao build JPEG anterior."
+}

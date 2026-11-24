@@ -1,0 +1,10 @@
+# Dados brutos e imagens: NÃO versionar (licença/tamanho)
+data/raw/
+data/interim/*/images/
+data/processed/*/images/
+# folha de contato é composta por imagens do dataset
+data/interim/*/contact_sheet.png
+
+# Python
+__pycache__/
+*.pyc

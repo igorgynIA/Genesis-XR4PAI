@@ -1,0 +1,21 @@
+n_items: 3640
+input_sha256: "f9427218bb69afa218ca075e7efc1ca7a0a2379f87c0b55e4813ca19b9de0fa8"
+relation_x_source: {"above": {"mp3d": 189, "ai2thor": 207, "scannet": 200}, "close": {"mp3d": 202, "ai2thor": 210, "scannet": 200}, "far": {"mp3d": 193, "ai2thor": 201, "scannet": 200}, "left": {"mp3d": 210, "ai2thor": 206, "scannet": 200}, "right": {"mp3d": 210, "ai2thor": 210, "scannet": 200}, "under": {"mp3d": 197, "ai2thor": 205, "scannet": 200}}
+image_sizes_top5: [["640x480", 1246], ["300x300", 1239], ["1296x968", 1155]]
+unique_images: 2141
+questions_per_image: {"1": 1381, "3": 161, "4": 81, "2": 426, "8": 8, "5": 46, "7": 9, "6": 19, "20": 1, "10": 5, "13": 1, "19": 1, "11": 1, "16": 1}
+leftright_items: 1236
+leftright_parse_ok: 1236
+leftright_parse_fail_examples: []
+leftright_relation_text_mismatch: 0
+top_objects_leftright: [["chair", 103], ["table", 88], ["window", 83], ["picture", 72], ["cabinet", 68], ["lamp", 66], ["shelves", 57], ["desk", 57], ["sofa", 52], ["television", 49], ["cup", 47], ["pillow", 46], ["toilet", 42], ["curtain", 42], ["door", 42], ["sink", 40], ["bed", 38], ["mug", 37], ["lettuce", 35], ["pot", 33], ["toaster", 33], ["mirror", 31], ["bread", 31], ["towel", 30], ["bag", 28]]
+leftright_blacklist_hits: 132
+leftright_same_object_name: 0
+leftright_options_contain_both_left_and_right: 638
+leftright_answer_position: {"3": 318, "2": 318, "0": 293, "1": 307}
+duplicate_image_groups_gt1: 760
+leftright_unique_images: 994
+images_with_leftright_and_vertical_question: 171
+leftright_distinct_scenes_by_dhash_threshold: {"0": 979, "4": 948, "8": 919, "12": 876, "16": 688}
+image_size_by_source: {"mp3d": {"640x480": 1201}, "ai2thor": {"300x300": 1239}, "scannet": {"1296x968": 1155, "640x480": 45}}
+one_example_per_relation: {"close": {"question": "Among the listed objects, which one is closest to your current location in the image?", "options": ["table", "towel", "door", "basket"], "answer": 3}, "right": {"question": "What is the spatial relationship between cabinet and bag in the image?", "options": ["The cabinet is touching the bag.", "The cabinet is inside the bag.", "The cabinet is at the left side of the bag.", "The cabinet is right of the bag."], "answer": 3}, "far": {"question": "Which object, in relation to your current position, holds the farthest placement in the image?", "options": ["plant", "pillow", "cabinet", "table"], "answer": 2}, "left": {"question": "What is the spatial arrangement of jar and stairs in the image concerning each other?", "options": ["The jar is blocking the stairs.", "The jar is above the stairs.", "The jar is left of the stairs.", "The jar is on the right side of the stairs."], "answer": 2}, "above": {"question": "What is the spatial relationship between picture and rug in the image?", "options": ["The picture is on the right side of the rug.", "The picture is connected to the rug.", "The picture is left of the rug.", "The picture is above the rug."], "answer": 3}, "under": {"question": "What is the spatial configuration between dresser and mirror in relation to each other within the image?", "options": ["The dresser is touching the mirror.", "The dresser is above the mirror.", "The dresser is blocking the mirror.", "The dresser is below the mirror."], "answer": 3}}
