@@ -8,3 +8,7 @@ data/interim/*/contact_sheet.png
 # Python
 __pycache__/
 *.pyc
+.venv
+
+# ambiente virtual
+.venv/

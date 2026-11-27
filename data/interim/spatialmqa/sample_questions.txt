@@ -1,0 +1,50 @@
+000000109289.jpg | If you just walked into this room through the door in the middle of the image, where would the guitar be located relative to you? | ['in front of', 'behind', 'left of', 'right of'] | -> left of
+000000012652.jpg | Where is the comb located relative to the mint candy? | ['on/above', 'below', 'left of', 'right of'] | -> right of
+000000006509.jpg | On which side of the pan is the spatula located? | ['left of', 'right of'] | -> left of
+000000317910.jpg | Where is the black car located relative to the white car? | ['in front of', 'behind', 'left of', 'right of'] | -> left of
+000000200164.jpg | Where is the fork located relative to the pizza? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> right of
+000000355616.jpg | Where is the silver remote located relative to the black remote? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> left of
+000000158752.jpg | Where is the TV located relative to the greenery? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> left of
+000000048556.jpg | Which side of the speaker is the phone on? | ['left of', 'right of'] | -> left of
+000000023324.jpg | On which side of the white house is the sun ? | ['left of', 'right of'] | -> left of
+000000005634.jpg | If you just opened the door on the right side of the image and walked into this room, where would the window be to you? | ['in front of', 'behind', 'left of', 'right of'] | -> right of
+000000016103.jpg | Where is the newest phone located relative to the oldest phone? | ['on/above', 'below', 'left of', 'right of'] | -> right of
+000000130894.jpg | Where is the mouse located relative to the white laptop? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> left of
+000000011469.jpg | If you had just stepped out of the shower door in the image, where would the white towel be located relative to you? | ['in front of', 'behind', 'left of', 'right of'] | -> left of
+000000091598.jpg | Where is the bright yellow vase located relative to the black vase? | ['in front of', 'behind', 'left of', 'right of'] | -> left of
+000000206180.jpg | Where is the flower pot located relative to the TV cabinet? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> left of
+000000163654.jpg | If you just opened the door in the image and walked into this kitchen, where would the black chair be? | ['in front of', 'behind', 'left of', 'right of'] | -> right of
+000000033549.jpg | Where is the toothbrush located relative to the book? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> left of
+000000172830.jpg | Where is the TV located relative to the desk lamp? | ['in front of', 'behind', 'left of', 'right of'] | -> right of
+000000017983.jpg | For the blue English letters on the white sign in the image, where is the letter t located relative to the letter k? | ['on/above', 'below', 'left of', 'right of'] | -> right of
+000000013981.jpg | For the white letters on the blue fence in front of the auditorium, where is the letter o located relative to the letter i? | ['on/above', 'below', 'left of', 'right of'] | -> right of
+000000012177.jpg | On which side of the billboard are the traffic lights located? | ['left of', 'right of'] | -> left of
+000000163448.jpg | For the white letters on the green pole in the image, where is the letter W located relative to the letter M? | ['on/above', 'below', 'left of', 'right of'] | -> right of
+000000097482.jpg | For a clock on a building wall, does the minute hand point to the left or right of the 6 mark? | ['left of', 'right of'] | -> right of
+000000053857.jpg | Where is the phone located relative to the clock? | ['on/above', 'below', 'left of', 'right of'] | -> right of
+000000237722.jpg | Where is the black duffle bag located relative to the black helmet? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> right of
+000000041401.jpg | Where is the trash can located relative to the fireplace? | ['in front of', 'behind', 'left of', 'right of'] | -> right of
+000000080542.jpg | On which side of the parasol is the sun located? | ['left of', 'right of'] | -> left of
+000000245636.jpg | For the clock on the wall of the building in the image, does the minute hand point to the left or right of the 6 scale? | ['left of', 'right of'] | -> left of
+000000013601.jpg | Where is the dog located relative to Hamburg? | ['in front of', 'behind', 'left of', 'right of'] | -> right of
+000000051420.jpg | Where is the glass located relative to the blue vase? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> left of
+000000198077.jpg | Where is the wine bottle located relative to the yellow flower? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> right of
+000000064291.jpg | For the red letters below the image, where is the letter y located relative to the letter l? | ['on/above', 'below', 'left of', 'right of'] | -> right of
+000000048550.jpg | On which side of the bench is the sun located? | ['left of', 'right of'] | -> left of
+000000065381.jpg | For the clock outside the building in the image, does the minute hand point to the left or right of the 6 mark? | ['left of', 'right of'] | -> left of
+000000089581.jpg | For a clock on a building wall, does the hour hand point to the left or right of 12? | ['left of', 'right of'] | -> left of
+000000231396.jpg | Where is the flower pot located relative to the TV cabinet? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> left of
+000000059942.jpg | Where is the white bear located relative to the brown bear? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> left of
+000000148064.jpg | For the clock on the wall of the building in the image, does the minute hand point to the left or right of the 12 mark? | ['left of', 'right of'] | -> left of
+000000042284.jpg | On which side of the pole is the sun located? | ['left of', 'right of'] | -> right of
+000000341890.jpg | Where is the glass located relative to the white plate? | ['on/above', 'below', 'in front of', 'behind', 'left of', 'right of'] | -> right of
+
+--- exemplos 'se você fosse X' (NÃO serão usados) ---
+000000171938.jpg | If you were the man in the image, where would the sun be in relation to you? | -> right of
+000000171916.jpg | If you were the little girl in the image, where would the little boy be located relative to you? | -> right of
+000000143088.jpg | If you are the person wearing the red shirt in the image, where is the person wearing the white shirt located relative to you? | -> right of
+000000058274.jpg | If you were the woman in the image, where would the white daisy be located relative to you? | -> right of
+000000018500.jpg | If you were the dog in the image, which side of the mall's glass wall would you be? | -> right of
+000000089594.jpg | If you were the woman looking at the computer in the image, where would the green trash can be located relative to you? | -> left of
+000000223443.jpg | If you were the old man in the image, where would the carrot be located relative to you? | -> right of
+000000028519.jpg | If you were lying on the bed in the image, leaning against pillows, where would the phone be located relative to you? | -> left of

@@ -46,6 +46,8 @@ def share_ok(counter, keys, tol):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build", default="data/processed/mirror_v0")
+    ap.add_argument("--manifest", default="manifest.jsonl",
+                    help="nome do manifest dentro de --build (ex.: manifest_final.jsonl)")
     ap.add_argument("--n-mirror", type=int, default=20)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--dedupe-hamming", type=int, default=None,
@@ -58,7 +60,7 @@ def main():
     if thr is None:
         thr = json.load(open(info, encoding="utf-8")).get("dedupe_hamming", 10) \
             if os.path.exists(info) else 10
-    with open(os.path.join(args.build, "manifest.jsonl"), encoding="utf-8") as f:
+    with open(os.path.join(args.build, args.manifest), encoding="utf-8") as f:
         man = [json.loads(l) for l in f if l.strip()]
     lat = [m for m in man if m["kind"] == "lateral"]
     ctl = [m for m in man if m["kind"] == "control_vertical"]

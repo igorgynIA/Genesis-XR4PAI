@@ -1,0 +1,102 @@
+{
+  "sources": {
+    "emb": {
+      "revisados": 900,
+      "aceitos": 839,
+      "rejeitados": 61,
+      "pendentes": 0,
+      "kind": {
+        "lateral": 654,
+        "control_vertical": 185
+      },
+      "gt_lateral": {
+        "left": 330,
+        "right": 324
+      },
+      "motivos": {
+        "objeto não visível": 29,
+        "texto legível": 11,
+        "sem separação horizontal": 8,
+        "gabarito errado": 1,
+        "(vazio)": 7,
+        "objeto grande/ambíguo": 3,
+        "sem separação vertical": 3
+      },
+      "taxa": 0.9322222222222222,
+      "ic95": [
+        0.9138949763223754,
+        0.9468753179415752
+      ]
+    },
+    "smqa": {
+      "revisados": 300,
+      "aceitos": 246,
+      "rejeitados": 54,
+      "pendentes": 0,
+      "kind": {
+        "lateral": 246
+      },
+      "gt_lateral": {
+        "right": 122,
+        "left": 124
+      },
+      "motivos": {
+        "texto legível": 47,
+        "orientação intrínseca": 2,
+        "(vazio)": 1,
+        "gabarito errado": 1,
+        "sem separação horizontal": 3,
+        "objeto não visível": 1
+      },
+      "taxa": 0.82,
+      "ic95": [
+        0.7725658602716683,
+        0.8593423445297808
+      ]
+    },
+    "rsh": {
+      "revisados": 30,
+      "aceitos": 28,
+      "rejeitados": 2,
+      "pendentes": 0,
+      "kind": {
+        "lateral": 28
+      },
+      "gt_lateral": {
+        "right": 13,
+        "left": 15
+      },
+      "motivos": {
+        "texto legível": 2
+      },
+      "taxa": 0.9333333333333333,
+      "ic95": [
+        0.7867618227892791,
+        0.9815233646723066
+      ]
+    },
+    "clevr": {
+      "revisados": 200,
+      "aceitos": 200,
+      "rejeitados": 0,
+      "pendentes": 0,
+      "kind": {
+        "lateral": 200
+      },
+      "gt_lateral": {
+        "left": 100,
+        "right": 100
+      },
+      "motivos": {},
+      "taxa": 1.0,
+      "ic95": [
+        0.9811539940816792,
+        1.0
+      ]
+    }
+  },
+  "warnings": [
+    "3 pares de quase duplicata ENTRE fontes (ex.: [('emb_scannet_568', 'rsh_robospatial_0082', 10), ('smqa_coco_004336', 'clv_clevr_010721', 10), ('smqa_coco_136610', 'clv_clevr_003867', 10)]) — revise antes de congelar"
+  ],
+  "n_kept": 1313
+}

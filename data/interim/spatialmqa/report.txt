@@ -1,0 +1,12 @@
+n_total: 6203
+by_split: {"dev": 536, "test": 1076, "train": 3780, "invisible": 811}
+by_perspective_text_rule: {"in_image_role": 3865, "out_of_image": 2338}
+answers: {"left of": 1641, "in front of": 950, "right of": 1768, "below": 446, "behind": 895, "on/above": 503}
+left_right_all: 3409
+left_right_out_of_image_visible: 1106
+left_right_out_of_image_parsed_objects: 654
+left_right_out_of_image_camera_cue: 6
+left_right_out_of_image_options_sizes: {"4": 406, "2": 348, "6": 352}
+left_right_out_of_image_unique_images: 1083
+left_right_out_of_image_templates_top: {"for the clock on the wall": 84, "where is the fork located relative": 46, "where is the phone located relative": 25, "for a clock on a building": 24, "for the white letters on the": 19, "where is the knife located relative": 19, "where is the sun located relative": 18, "for the clock in the image": 17, "where is the cat located relative": 16, "where is the mouse located relative": 14, "where is the glass located relative": 13, "where is the spoon located relative": 12, "for the black letters on the": 12, "for the clock on the tower": 9, "does the minute hand on the": 8}
+left_right_out_of_image_answer: {"left of": 559, "right of": 547}

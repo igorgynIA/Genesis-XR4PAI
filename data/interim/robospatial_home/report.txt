@@ -1,0 +1,18 @@
+n_items: 123
+categories: {"configuration": 123}
+answers_raw: {"Yes": 76, "No": 47}
+answers_norm: {"yes": 76, "no": 47}
+kind: {"vertical": 59, "depth": 29, "left_right": 35}
+left_right_items: 35
+left_right_parsed_ok: 35
+left_right_with_frame_cue: 0
+left_right_frame_cue_types: {}
+left_right_question_has_both_left_and_right: 0
+left_right_answer_norm: {"yes": 24, "no": 11}
+left_right_unique_images: 30
+unique_images_all: 41
+max_questions_per_image: 4
+left_right_distinct_scenes_by_dhash_threshold: {"0": 30, "4": 30, "8": 30, "12": 30, "16": 30}
+image_sizes_top: {"1440x1920": 88, "1920x1440": 35}
+question_templates_top: {"is the painting": 6, "is the tissue": 5, "is the paper": 5, "is the chair": 4, "is the dish": 4, "is the lamp": 4, "is the microwave": 4, "is the bowl": 3, "is the monitor": 3, "is the banana": 3, "is the stove": 3, "is the table": 3}
+top_objects_left_right: {"fridge": 4, "stove": 4, "bed": 4, "chair": 3, "paper towel": 3, "lamp": 3, "tissue box": 3, "bottle": 3, "curtain": 3, "banana": 2, "mouse": 2, "microwave": 2, "shelves": 2, "basket": 2, "shelf": 2, "cat tower": 2, "keyboard": 2, "tissue": 2, "painting": 2, "bag": 1}

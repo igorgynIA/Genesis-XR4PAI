@@ -1,0 +1,118 @@
+dataset,item_id,kind,obj_a,obj_b,gt_orig,both_objects_visible(y/n),clear_horizontal_gap(y/n),text_or_intrinsic_orientation(y/n),keep(y/n),motivo
+emb,emb_ai2thor_464,lateral,cloth,towel,left,n,n,n,n,objeto não visível
+emb,emb_mp3d_384,lateral,cabinet,sheet,right,n,n,n,n,objeto não visível
+emb,emb_ai2thor_169,lateral,fridge,garbagecan,left,n,n,n,n,objeto não visível
+emb,emb_mp3d_127,lateral,oven,bottle,right,y,y,y,n,texto legível
+emb,emb_mp3d_1013,lateral,counter,bar,left,n,n,n,n,objeto não visível
+emb,emb_scannet_56,lateral,refridgerator,desk,left,y,n,n,n,sem separação horizontal
+emb,emb_mp3d_301,lateral,soap,jar,left,n,n,n,n,objeto não visível
+emb,emb_mp3d_331,lateral,lamp,pot,right,n,n,n,n,objeto não visível
+emb,emb_scannet_462,lateral,bookshelf,shelves,right,y,y,n,n,gabarito errado
+emb,emb_ai2thor_94,lateral,soapbottle,toiletpaper,left,y,n,n,n,
+emb,emb_ai2thor_211,lateral,knife,ladle,right,n,n,n,n,
+emb,emb_scannet_1097,lateral,chair,mirror,left,y,n,n,n,objeto grande/ambíguo
+emb,emb_ai2thor_976,lateral,diningtable,countertop,left,n,n,n,n,
+emb,emb_mp3d_549,lateral,table,clothes,right,n,n,n,n,
+emb,emb_mp3d_964,lateral,door,plate,left,y,y,y,n,texto legível
+emb,emb_ai2thor_414,lateral,toiletpaper,candle,right,y,n,n,n,sem separação horizontal
+emb,emb_mp3d_425,lateral,doll,bench,left,y,n,n,n,sem separação horizontal
+emb,emb_ai2thor_953,lateral,desklamp,armchair,right,y,y,y,n,texto legível
+emb,emb_ai2thor_456,lateral,lettuce,bowl,right,n,n,n,n,objeto não visível
+emb,emb_ai2thor_1204,lateral,pot,drawer,left,n,n,n,n,objeto não visível
+emb,emb_mp3d_910,lateral,telephone,door,right,y,y,y,n,
+emb,emb_ai2thor_359,lateral,cabinet,kettle,right,y,n,n,n,sem separação horizontal
+emb,emb_mp3d_37,lateral,door,telephone,left,y,y,y,n,texto legível
+emb,emb_mp3d_1102,lateral,chair,vessel,right,n,n,n,n,objeto não visível
+emb,emb_mp3d_182,lateral,dresser,pitcher,right,y,n,n,n,sem separação horizontal
+emb,emb_ai2thor_753,lateral,spoon,plate,left,y,n,n,n,sem separação horizontal
+emb,emb_ai2thor_448,lateral,mirror,cabinet,right,n,n,n,n,objeto não visível
+emb,emb_ai2thor_595,lateral,statue,garbagecan,left,n,n,n,n,objeto não visível
+emb,emb_mp3d_1008,lateral,globe,shelves,right,n,n,n,n,objeto não visível
+emb,emb_ai2thor_864,lateral,countertop,statue,right,n,n,n,n,objeto não visível
+emb,emb_mp3d_788,lateral,light,bed,left,y,n,n,n,sem separação horizontal
+emb,emb_ai2thor_1029,lateral,laptop,teddybear,right,y,y,y,n,texto legível
+emb,emb_ai2thor_820,lateral,drawer,soapbottle,right,n,n,y,n,
+emb,emb_scannet_1037,lateral,box,bag,right,n,n,n,n,objeto não visível
+emb,emb_ai2thor_904,lateral,baseballbat,teddybear,left,y,y,y,n,texto legível
+emb,emb_scannet_1148,lateral,night stand,chair,right,n,n,n,n,objeto não visível
+emb,emb_scannet_284,lateral,bag,chair,left,y,n,n,n,objeto grande/ambíguo
+emb,emb_mp3d_7,lateral,jar,stairs,left,n,y,n,n,objeto não visível
+emb,emb_mp3d_853,lateral,pot,vessel,right,n,n,n,n,objeto não visível
+emb,emb_mp3d_670,lateral,window,telephone,right,y,y,y,n,texto legível
+emb,emb_scannet_161,lateral,dresser,desk,right,y,n,n,n,sem separação horizontal
+emb,emb_mp3d_1068,lateral,desk,bicycle,right,n,y,n,n,objeto não visível
+emb,emb_ai2thor_271,lateral,mug,bread,left,y,y,y,n,texto legível
+emb,emb_ai2thor_442,lateral,alarmclock,laptop,right,y,y,y,n,texto legível
+emb,emb_mp3d_746,lateral,lamp,sofa,right,n,n,n,n,objeto não visível
+emb,emb_mp3d_626,lateral,box,desk,right,n,n,n,n,objeto não visível
+emb,emb_mp3d_402,control_vertical,car,lamp,below,n,n,n,n,objeto não visível
+emb,emb_scannet_449,control_vertical,box,blinds,below,n,n,n,n,texto legível
+emb,emb_scannet_386,control_vertical,chair,paper,below,y,n,y,n,texto legível; objeto grande/ambíguo
+emb,emb_mp3d_612,control_vertical,window,clothes,above,y,n,n,n,sem separação vertical
+emb,emb_ai2thor_583,control_vertical,garbagecan,houseplant,below,n,n,n,n,objeto não visível
+emb,emb_ai2thor_314,control_vertical,chair,vase,below,n,n,n,n,objeto não visível
+emb,emb_ai2thor_836,control_vertical,cabinet,microwave,below,n,n,n,n,objeto não visível
+emb,emb_mp3d_1079,control_vertical,bar,shelves,below,n,n,n,n,objeto não visível
+emb,emb_scannet_634,control_vertical,window,box,above,n,n,n,n,objeto não visível
+emb,emb_ai2thor_856,control_vertical,soapbar,spraybottle,below,y,n,n,n,sem separação vertical
+emb,emb_ai2thor_168,control_vertical,peppershaker,pan,above,y,n,n,n,sem separação vertical
+emb,emb_ai2thor_465,control_vertical,window,box,above,n,n,n,n,objeto não visível
+emb,emb_mp3d_957,control_vertical,window,blanket,above,n,n,n,n,objeto não visível
+emb,emb_mp3d_1053,control_vertical,counter,mirror,below,n,n,n,n,objeto não visível
+emb,emb_scannet_1130,control_vertical,television,dresser,above,n,n,n,n,
+smqa,smqa_coco_053422,lateral,person holding the camera,person wearing the glasses,left,y,y,y,n,texto legível
+smqa,smqa_coco_173794,lateral,scissors,heart,left,y,y,y,n,texto legível
+smqa,smqa_coco_172742,lateral,speaker,bookshelf,left,y,y,y,n,texto legível
+smqa,smqa_coco_194151,lateral,ruler,phone,right,y,y,y,n,texto legível
+smqa,smqa_coco_124121,lateral,8 ball,14 ball,right,y,y,y,n,texto legível
+smqa,smqa_coco_239361,lateral,yogurt,cake,right,y,y,y,n,texto legível
+smqa,smqa_coco_227905,lateral,cat,laptop,right,y,y,y,n,texto legível
+smqa,smqa_coco_187082,lateral,light source,standing player,left,y,y,y,n,texto legível
+smqa,smqa_coco_024373,lateral,tallest giraffe closer to,image,left,y,y,n,n,orientação intrínseca
+smqa,smqa_coco_240926,lateral,player 5,player 10,left,y,y,y,n,texto legível
+smqa,smqa_coco_191634,lateral,christmas tree,pizza,right,y,y,y,n,texto legível
+smqa,smqa_coco_069711,lateral,cake,doll,left,y,y,y,n,texto legível
+smqa,smqa_coco_073809,lateral,fork,chopsticks,left,y,y,y,n,texto legível
+smqa,smqa_coco_092242,lateral,white switch,lamp,right,n,y,n,n,
+smqa,smqa_coco_373980,lateral,tv,laptop,right,y,y,n,n,gabarito errado
+smqa,smqa_coco_147692,lateral,toothpaste,toothbrush,right,y,y,y,n,texto legível
+smqa,smqa_coco_180254,lateral,man,woman,left,y,y,y,n,texto legível
+smqa,smqa_coco_033450,lateral,penguin ornament,phone,left,y,y,y,n,texto legível
+smqa,smqa_coco_045375,lateral,fork closer,plate,left,y,n,n,n,sem separação horizontal
+smqa,smqa_coco_018970,lateral,phone,computer charging cable,left,y,y,y,n,texto legível
+smqa,smqa_coco_040501,lateral,phone,knife,right,y,y,y,n,texto legível
+smqa,smqa_coco_005905,lateral,banana handle,or right,left,y,y,y,n,texto legível
+smqa,smqa_coco_071859,lateral,pink bear,white bear,right,y,y,y,n,texto legível
+smqa,smqa_coco_172259,lateral,fork,knife,left,y,y,y,n,texto legível
+smqa,smqa_coco_075958,lateral,fork,dinner plate,right,y,y,y,n,texto legível
+smqa,smqa_coco_188124,lateral,signal light,umbrella,left,y,y,y,n,texto legível
+smqa,smqa_coco_316868,lateral,coke bottle,clear plastic box,left,y,y,y,n,texto legível
+smqa,smqa_coco_379991,lateral,scissors,blue pen,left,y,y,y,n,texto legível
+smqa,smqa_coco_014119,lateral,kettle,bread,right,y,y,y,n,texto legível
+smqa,smqa_coco_006629,lateral,blue bucket,refrigerator,left,n,y,y,n,texto legível; objeto não visível
+smqa,smqa_coco_006054,lateral,peeled banana,walnut,right,y,y,y,n,texto legível
+smqa,smqa_coco_199936,lateral,standing white card,four-tiered cake,right,y,y,y,n,texto legível
+smqa,smqa_coco_247924,lateral,scissors,perfume,right,y,y,y,n,texto legível
+smqa,smqa_coco_128753,lateral,shoes,headphone cord,left,y,y,y,n,texto legível
+smqa,smqa_coco_133975,lateral,lamp,tv,right,y,y,y,n,texto legível
+smqa,smqa_coco_037738,lateral,phone,white keyboard,right,y,y,y,n,texto legível
+smqa,smqa_coco_069760,lateral,fork,mini dessert,left,y,y,y,n,texto legível
+smqa,smqa_coco_019014,lateral,light source closer to,shoe,right,y,y,y,n,texto legível
+smqa,smqa_coco_139292,lateral,fork,spoon,right,y,y,y,n,texto legível
+smqa,smqa_coco_030652,lateral,smallest baby elephant near,image,left,y,n,n,n,orientação intrínseca
+smqa,smqa_coco_211936,lateral,phone,computer keyboard,left,y,y,y,n,texto legível
+smqa,smqa_coco_022659,lateral,baseball,baseball bat,right,y,y,y,n,texto legível
+smqa,smqa_coco_038373,lateral,head of the fork,white bowl,left,y,n,n,n,sem separação horizontal
+smqa,smqa_coco_190842,lateral,largest laptop,smallest laptop,right,y,y,y,n,texto legível
+smqa,smqa_coco_071650,lateral,black cup,bouquet,left,y,y,y,n,texto legível
+smqa,smqa_coco_169462,lateral,napkin,slice of bread,right,y,y,y,n,texto legível
+smqa,smqa_coco_194255,lateral,little blue train,little green train,left,y,y,y,n,texto legível
+smqa,smqa_coco_170047,lateral,bookshelves,greenery,right,y,y,y,n,texto legível
+smqa,smqa_coco_226791,lateral,round mirror,faucet,right,y,y,y,n,texto legível
+smqa,smqa_coco_184615,lateral,laptop,desktop computer,left,y,y,y,n,texto legível
+smqa,smqa_coco_063232,lateral,carrot slices closer,plate,right,y,n,n,n,sem separação horizontal
+smqa,smqa_coco_090294,lateral,remote control,id card,left,y,y,y,n,texto legível
+smqa,smqa_coco_315429,lateral,fork,banana,right,y,y,y,n,texto legível
+smqa,smqa_coco_053721,lateral,spoon,glass bottle,right,y,y,y,n,texto legível
+rsh,rsh_robospatial_0108,lateral,cactus,tissue box,right,y,y,y,n,texto legível
+rsh,rsh_robospatial_0113,lateral,lamp,bed,left,y,y,y,n,texto legível
