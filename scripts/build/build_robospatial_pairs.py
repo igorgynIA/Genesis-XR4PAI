@@ -33,8 +33,8 @@ import random
 
 from PIL import Image, ImageChops, ImageOps
 
-from build_mirror_dataset import BLACKLIST, FORCED_LR, YESNO_LR, dhash, hamming
-from explore_robospatial import parse_question
+from scripts.build.build_mirror_dataset import BLACKLIST, FORCED_LR, YESNO_LR, dhash, hamming
+from scripts.explore.explore_robospatial import parse_question
 
 REVIEW_COLS = ["item_id", "kind", "obj_a", "obj_b", "gt_orig",
                "both_objects_visible(y/n)", "clear_horizontal_gap(y/n)",

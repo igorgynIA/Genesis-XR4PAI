@@ -20,7 +20,7 @@ from collections import defaultdict
 
 from PIL import Image
 
-from build_mirror_dataset import dhash, hamming
+from scripts.build.build_mirror_dataset import dhash, hamming
 
 REVIEW_COLS = ["both_objects_visible(y/n)", "clear_horizontal_gap(y/n)",
                "text_or_intrinsic_orientation(y/n)", "keep(y/n)", "motivo"]

@@ -19,7 +19,7 @@ import sys
 
 from remotezip import RemoteZip
 
-from build_clevr_pairs import valid_pairs
+from scripts.build.build_clevr_pairs import valid_pairs
 
 URL = "https://dl.fbaipublicfiles.com/clevr/CLEVR_v1.0.zip"
 PREFIX = "CLEVR_v1.0/"

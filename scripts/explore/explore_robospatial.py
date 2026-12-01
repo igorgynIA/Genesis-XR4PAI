@@ -32,7 +32,7 @@ from collections import Counter, defaultdict
 
 from PIL import Image, ImageDraw, ImageFont
 
-from build_mirror_dataset import dhash, hamming
+from scripts.build.build_mirror_dataset import dhash, hamming
 
 REPO = "chanhee-luke/RoboSpatial-Home"
 

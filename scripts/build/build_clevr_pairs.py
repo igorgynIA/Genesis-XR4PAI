@@ -32,7 +32,7 @@ import random
 
 from PIL import Image, ImageChops, ImageOps
 
-from build_mirror_dataset import FORCED_LR, YESNO_LR
+from scripts.build.build_mirror_dataset import FORCED_LR, YESNO_LR
 
 REVIEW_COLS = ["item_id", "kind", "obj_a", "obj_b", "gt_orig",
                "both_objects_visible(y/n)", "clear_horizontal_gap(y/n)",

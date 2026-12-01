@@ -29,7 +29,7 @@ from collections import Counter, defaultdict
 
 from PIL import Image, ImageChops, ImageOps
 
-from build_mirror_dataset import dhash, hamming
+from scripts.build.build_mirror_dataset import dhash, hamming
 
 IDENT = ["kind", "obj_a", "obj_b", "gt_orig"]
 

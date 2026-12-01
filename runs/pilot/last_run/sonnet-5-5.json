@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-01T00:03:25-03:00",
+  "max_usd": 8.0,
+  "spent_usd": 0.3128,
+  "stopped_by_budget": false,
+  "fatal": [],
+  "argv": [
+    "scripts/eval/run.py",
+    "--run",
+    "runs/pilot",
+    "--models",
+    "haiku-5-5,sonnet-5-5",
+    "--max-usd",
+    "8"
+  ],
+  "model": "sonnet-5-5",
+  "stats": {
+    "cached": 0,
+    "new_calls": 252,
+    "errors": 0,
+    "cost_usd": 0.2889739999999998,
+    "pending_left": 0
+  }
+}

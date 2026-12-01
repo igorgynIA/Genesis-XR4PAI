@@ -34,8 +34,8 @@ from collections import Counter
 
 from PIL import Image, ImageChops, ImageOps
 
-from build_mirror_dataset import BLACKLIST, FORCED_LR, YESNO_LR, dhash, hamming
-from explore_spatialmqa import fetch_image
+from scripts.build.build_mirror_dataset import BLACKLIST, FORCED_LR, YESNO_LR, dhash, hamming
+from scripts.explore.explore_spatialmqa import fetch_image
 
 REVIEW_COLS = ["item_id", "kind", "obj_a", "obj_b", "gt_orig",
                "both_objects_visible(y/n)", "clear_horizontal_gap(y/n)",

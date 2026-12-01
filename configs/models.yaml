@@ -1,0 +1,139 @@
+# Modelos do estudo XR4PAI (espelhamento esquerda/direita).
+# Uma única configuração de decodificação comparável entre modelos (decisão: raciocínio LIGADO em todos).
+#
+# ATENÇÃO - "thinking on" NÃO é computação igual entre provedores: o nível nominal de esforço
+# ("medium") é calibrado por cada provedor/modelo, e não há como fixar o mesmo nº de tokens de raciocínio.
+#
+# Observações verificadas na documentação atual (2026-11):
+#  - Anthropic (Haiku/Sonnet/Opus 5.5): thinking adaptativo é o único modo ligado; `budget_tokens` foi
+#    REMOVIDO (400). O único teto de raciocínio é `max_output_tokens` (raciocínio + resposta). O modelo pode
+#    decidir não pensar em perguntas simples; isso é medido por chamada (thinking_tokens / bloco de thinking).
+#  - Anthropic 5.5: temperature/top_p/top_k não-padrão retornam 400 -> NÃO enviamos temperature
+#    (fica o padrão do provedor, 1.0). Respostas não são determinísticas: use --repeats k.
+#  - Sonnet 5.5: fallback de recusa do lado do servidor fica DESLIGADO de propósito (uma resposta servida
+#    por outro modelo contaminaria a comparação). Recusas são registradas como `refusal`.
+#  - OpenAI (Responses API): reasoning.effort; tokens de raciocínio em usage.output_tokens_details.reasoning_tokens;
+#    truncamento = status "incomplete" / incomplete_details.reason "max_output_tokens".
+
+defaults:
+  thinking: "on"            # on | off  (off só para uma possível ablação futura)
+  effort: medium            # mesmo nível nominal para todos
+  max_output_tokens: 4096   # teto TOTAL (raciocínio + resposta); truncamento conta como `truncated`
+  temperature: null         # null = não enviado (padrão do provedor); registrado no log
+  max_concurrency: 4
+  thinking_display: summarized   # Anthropic: guarda o RESUMO do raciocínio no log (fora das métricas)
+
+models:
+  haiku-5-5:
+    provider: anthropic
+    model_id: claude-haiku-5-5
+    price_in_per_mtok: 0.10    # tarifa para prompts <= 100K tokens
+    price_out_per_mtok: 0.50
+    approved: true             # liberado para o piloto
+    thinking_off_param: {type: disabled}
+
+  sonnet-5-5:
+    provider: anthropic
+    model_id: claude-sonnet-5-5
+    price_in_per_mtok: 2.00
+    price_out_per_mtok: 10.00
+    approved: true
+    thinking_off_param: {type: between_tools}   # `disabled` retorna 400 no Sonnet 5.5
+
+  opus-5-5:
+    provider: anthropic
+    model_id: claude-opus-5-5
+    price_in_per_mtok: 4.00
+    price_out_per_mtok: 20.00
+    approved: false            # só depois de ver a extrapolação de custo do piloto
+    thinking_off_param: null   # não dá para desligar no Opus 5.5 (400); use effort low
+
+  luna:
+    provider: openai
+    model_id: gpt-6-luna       # escolhido em 2026-12-01 (a chave também lista gpt-5.6-luna); confirmado por list_models.py
+    image_detail: high
+    price_in_per_mtok: 0.10    # tabela Standard, contexto curto, developers.openai.com/api/docs/pricing (2026-12-01)
+    price_out_per_mtok: 0.50
+    approved: true
+    thinking_off_param: {effort: none}   # depende do modelo; alguns rejeitam "none"
+
+  terra:
+    provider: openai
+    model_id: gpt-6.1-terra    # escolhido em 2026-12-01 (a chave também lista gpt-5.6-terra)
+    image_detail: high
+    price_in_per_mtok: 1.00    # tabela Standard (Batch: 0.50/2.50), mesma fonte
+    price_out_per_mtok: 5.00
+    approved: true
+    thinking_off_param: {effort: none}
+
+  # ---- Modelos abertos: vLLM (OpenAI-compatível) num nó RTX 4090 (24 GB) do cluster lab150 ----
+  # Servidos por scripts/eval/slurm/vllm_job.sh com a imagem `serving`. base_url é sobrescrita pelo job
+  # (XR4PAI_BASE_URL, porta por job). Custo em US$ = 0. Temperatura: null = generation_config do próprio modelo.
+  # thinking "n/a" = modelo sem modo de raciocínio (decisão: raciocínio só onde existir).
+  qwen3-vl-8b-thinking:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: Qwen/Qwen3-VL-8B-Thinking
+    serving: vllm/vllm-openai:v0.33.0
+    thinking: "on"            # variante de raciocínio; não há nível de esforço ajustável
+    effort: null
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "8192", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --reasoning-parser, qwen3, --revision, 92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b]
+
+  internvl3-8b:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: OpenGVLab/InternVL3-8B
+    serving: vllm/vllm-openai:v0.33.0
+    thinking: "n/a"
+    effort: null
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "8192", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --trust-remote-code, --revision, 853e3a797a661694b1b8ece0cb72dc2b23e3dac9]
+
+  llava-onevision-7b:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: llava-hf/llava-onevision-qwen2-7b-ov-hf
+    serving: vllm/vllm-openai:v0.33.0
+    thinking: "n/a"
+    effort: null
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "16384", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --revision, 0d50680527681998e456c7b78950205bedd8a068]
+
+  gemma-3-4b-it:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: google/gemma-3-4b-it     # repositório com acesso restrito: exige HF_TOKEN com a licença aceita
+    serving: vllm/vllm-openai:v0.33.0
+    thinking: "n/a"
+    effort: null
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "8192", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --revision, 093f9f388b31de276ce2de164bdc2081324b9767]
+
+  # 12B em bf16 (~24 GB) não cabe na 4090 com cache de KV: quantização FP8 online do vLLM (pesos ~13 GB).
+  # Decisão de 2026-12-01: escala dentro da família Gemma-3 (o 4B foi o caso extremo de viés "yes").
+  gemma-3-12b-it:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: google/gemma-3-12b-it    # acesso restrito (mesma licença Gemma; token já tem acesso)
+    serving: vllm/vllm-openai:v0.33.0
+    quantization: fp8
+    thinking: "n/a"
+    effort: null
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "8192", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --quantization, fp8, --revision, 96b6f1eccf38110c56df3a15bffe176da04bfd80]

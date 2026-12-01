@@ -25,7 +25,7 @@ from collections import Counter
 
 from PIL import Image, ImageChops, ImageOps, ImageStat
 
-from build_mirror_dataset import dhash, hamming
+from scripts.build.build_mirror_dataset import dhash, hamming
 
 results = []
 

@@ -12,3 +12,6 @@ __pycache__/
 
 # ambiente virtual
 .venv/
+
+# chaves de API (nunca versionar)
+.env
