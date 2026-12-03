@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-02T18:26:59-03:00",
+  "max_usd": 0.01,
+  "spent_usd": 0.0,
+  "stopped_by_budget": false,
+  "fatal": [],
+  "models": {
+    "opus-5-5": {
+      "cached": 11262,
+      "new_calls": 0,
+      "errors": 0,
+      "cost_usd": 0.0
+    }
+  },
+  "argv": [
+    "scripts/eval/run.py",
+    "--run",
+    "runs/full",
+    "--models",
+    "opus-5-5",
+    "--max-usd",
+    "0.01"
+  ]
+}

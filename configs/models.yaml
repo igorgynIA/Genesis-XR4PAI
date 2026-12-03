@@ -30,6 +30,7 @@ models:
     price_in_per_mtok: 0.10    # tarifa para prompts <= 100K tokens
     price_out_per_mtok: 0.50
     approved: true             # liberado para o piloto
+    max_concurrency: 8         # run completo (2026-12-01); não entra na chave de cache
     thinking_off_param: {type: disabled}
 
   sonnet-5-5:
@@ -38,6 +39,8 @@ models:
     price_in_per_mtok: 2.00
     price_out_per_mtok: 10.00
     approved: true
+    max_concurrency: 8         # run completo (2026-12-02); não entra na chave de cache
+    max_concurrency: 8      # run completo (2026-12-01); não entra na chave de cache
     thinking_off_param: {type: between_tools}   # `disabled` retorna 400 no Sonnet 5.5
 
   opus-5-5:
@@ -45,7 +48,8 @@ models:
     model_id: claude-opus-5-5
     price_in_per_mtok: 4.00
     price_out_per_mtok: 20.00
-    approved: false            # só depois de ver a extrapolação de custo do piloto
+    approved: true             # piloto e run completo liberados em 2026-12-02 (extrapolação ~US$ 33)
+    max_concurrency: 8         # não entra na chave de cache
     thinking_off_param: null   # não dá para desligar no Opus 5.5 (400); use effort low
 
   luna:
@@ -55,6 +59,7 @@ models:
     price_in_per_mtok: 0.10    # tabela Standard, contexto curto, developers.openai.com/api/docs/pricing (2026-12-01)
     price_out_per_mtok: 0.50
     approved: true
+    max_concurrency: 8      # run completo (2026-12-01); não entra na chave de cache
     thinking_off_param: {effort: none}   # depende do modelo; alguns rejeitam "none"
 
   terra:
@@ -64,6 +69,7 @@ models:
     price_in_per_mtok: 1.00    # tabela Standard (Batch: 0.50/2.50), mesma fonte
     price_out_per_mtok: 5.00
     approved: true
+    max_concurrency: 8         # run completo (2026-12-02); não entra na chave de cache
     thinking_off_param: {effort: none}
 
   # ---- Modelos abertos: vLLM (OpenAI-compatível) num nó RTX 4090 (24 GB) do cluster lab150 ----
@@ -137,3 +143,104 @@ models:
     price_out_per_mtok: 0
     approved: true
     vllm_args: [--max-model-len, "8192", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --quantization, fp8, --revision, 96b6f1eccf38110c56df3a15bffe176da04bfd80]
+
+  # 14B em bf16 (~30 GB) não cabe na 4090: quantização FP8 online do vLLM (pesos ~15 GB), como no gemma-3-12b-it.
+  # Decisão de 2026-12-01: escala dentro da família InternVL3 (8B -> 14B).
+  internvl3-14b:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: OpenGVLab/InternVL3-14B
+    serving: vllm/vllm-openai:v0.33.0
+    quantization: fp8
+    thinking: "n/a"
+    effort: null
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "8192", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --trust-remote-code, --quantization, fp8, --revision, 419aa10d2db7da6c64382ad3124f79a60cec42aa]
+
+  # Mesmo modelo-base do qwen3-vl-8b-thinking, variante SEM raciocínio (decisão de 2026-12-02):
+  # isola o efeito do raciocínio com arquitetura, tamanho e precisão (bf16) iguais.
+  qwen3-vl-8b-instruct:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: Qwen/Qwen3-VL-8B-Instruct
+    serving: vllm/vllm-openai:v0.33.0
+    thinking: "off"            # variante Instruct: não tem modo de raciocínio
+    effort: null
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "8192", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --revision, 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b]
+
+  # NVIDIA Cosmos-Reason1-7B (pós-treino de Qwen2.5-VL-7B-Instruct para "physical AI"/embodied reasoning).
+  # Raciocínio ligado pelo system prompt OFICIAL do model card; a resposta vem em <answer>...</answer>
+  # e só o conteúdo da tag vai para o parser (o texto bruto fica em raw_final_text). bf16 (~16 GB).
+  # Temperatura: null = generation_config do modelo, como nos outros abertos (o card sugere 0.6).
+  cosmos-reason1-7b:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: nvidia/Cosmos-Reason1-7B
+    serving: vllm/vllm-openai:v0.33.0
+    thinking: "on"
+    effort: null
+    system_prompt: "You are a helpful assistant. Answer the question in the following format: <think>\nyour reasoning\n</think>\n\n<answer>\nyour answer\n</answer>."
+    answer_tag: true
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "8192", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --revision, 375e24000b24baed78f4618d3dd779e47cd96323]
+
+  # Gemma-4 (pedido do coordenador, 2026-12-02): 12B e E4B, inicialmente COM raciocínio.
+  # Raciocínio: chat template com enable_thinking=true (padrão do template é false) + --reasoning-parser gemma4
+  # (vLLM v0.33.0 tem gemma4 / gemma4_unified e o parser). Temperatura null = generation_config do modelo.
+  # max-model-len 16384: o 12B "Unified" não tem encoder de visão e projeta os patches direto no LLM
+  # (contagem de tokens de imagem ainda não medida); folga para imagem + 4096 de saída.
+  gemma-4-12b-it:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: google/gemma-4-12B-it
+    serving: vllm/vllm-openai:v0.33.0
+    quantization: fp8          # 11.95B em bf16 (~24 GB) não cabe na 4090; mesma precisão do gemma-3-12b-it
+    thinking: "on"
+    effort: null
+    chat_template_kwargs: {enable_thinking: true}
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "16384", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --reasoning-parser, gemma4, --quantization, fp8, --revision, 43c9d014b231474fa7212dbb48a762566c2b255d]
+
+  gemma-4-e4b-it:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: google/gemma-4-E4B-it
+    serving: vllm/vllm-openai:v0.33.0
+    thinking: "on"             # bf16 (8B com embeddings, ~16 GB): sem quantização
+    effort: null
+    chat_template_kwargs: {enable_thinking: true}
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "16384", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --reasoning-parser, gemma4, --revision, 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c]
+
+  # Ablação de raciocínio (pedido de 2026-12-02): MESMO modelo, revisão, precisão (bf16) e vllm_args do
+  # gemma-4-e4b-it; só muda enable_thinking (false = padrão do template). O card diz que E2B/E4B não emitem
+  # bloco de pensamento vazio quando o raciocínio está desligado.
+  gemma-4-e4b-it-nothink:
+    provider: openai_compatible
+    base_url: http://127.0.0.1:8000/v1
+    model_id: google/gemma-4-E4B-it
+    serving: vllm/vllm-openai:v0.33.0
+    thinking: "off"
+    effort: null
+    chat_template_kwargs: {enable_thinking: false}
+    max_concurrency: 32
+    price_in_per_mtok: 0
+    price_out_per_mtok: 0
+    approved: true
+    vllm_args: [--max-model-len, "16384", --gpu-memory-utilization, "0.90", --limit-mm-per-prompt, '{"image": 1}', --reasoning-parser, gemma4, --revision, 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c]

@@ -1,0 +1,14 @@
+== opus-5-5 (claude-opus-5-5)
+  opus-5-5: 25 novas chamadas, gasto do run US$ 0.083
+  opus-5-5: 50 novas chamadas, gasto do run US$ 0.151
+  opus-5-5: 75 novas chamadas, gasto do run US$ 0.231
+  opus-5-5: 100 novas chamadas, gasto do run US$ 0.299
+  opus-5-5: 125 novas chamadas, gasto do run US$ 0.384
+  opus-5-5: 150 novas chamadas, gasto do run US$ 0.451
+  opus-5-5: 175 novas chamadas, gasto do run US$ 0.508
+  opus-5-5: 200 novas chamadas, gasto do run US$ 0.583
+  opus-5-5: 225 novas chamadas, gasto do run US$ 0.657
+  opus-5-5: 250 novas chamadas, gasto do run US$ 0.727
+   {'cached': 0, 'new_calls': 252, 'errors': 0, 'cost_usd': 0.730968, 'pending_left': 0}
+
+gasto neste run: US$ 0.7310 (teto 3.0)

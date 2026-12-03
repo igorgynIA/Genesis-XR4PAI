@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-01T00:10:34-03:00",
+  "max_usd": 0.01,
+  "spent_usd": 0.0,
+  "stopped_by_budget": false,
+  "fatal": [],
+  "argv": [
+    "scripts/eval/run.py",
+    "--run",
+    "runs/pilot",
+    "--models",
+    "haiku-5-5,sonnet-5-5,luna,terra",
+    "--max-usd",
+    "0.01"
+  ],
+  "model": "terra",
+  "stats": {
+    "cached": 252,
+    "new_calls": 0,
+    "errors": 0,
+    "cost_usd": 0.0
+  }
+}

@@ -82,6 +82,8 @@ def decoding_params(m):
         "temperature": m.get("temperature"), "image_detail": m.get("image_detail"),
         "thinking_display": m.get("thinking_display") if m["provider"] == "anthropic" else None,
         "serving": m.get("serving"), "vllm_args": m.get("vllm_args"),
+        # opções só de alguns modelos: entram na chave SÓ quando definidas (não muda a chave dos modelos já rodados)
+        **{k: m[k] for k in ("system_prompt", "answer_tag", "chat_template_kwargs") if m.get(k) is not None},
     }
 
 

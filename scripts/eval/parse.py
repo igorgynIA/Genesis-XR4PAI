@@ -5,7 +5,13 @@ Regra (modo estrito, o único usado nas métricas):
   1. minúsculas; remove marcação markdown (* _ ` #) e pontuação; separa em palavras [a-z]+;
   2. a PRIMEIRA palavra precisa ser um rótulo válido da forma (left/right, yes/no, above/below);
   3. se a resposta também contém o OUTRO rótulo da mesma forma (ex.: "Left or right?"), é ambígua -> invalid;
-  4. qualquer outra coisa -> invalid (conta como erro e é reportada como taxa separada).
+  4. senão, regra da ÚLTIMA LINHA (decisão de 2026-12-01, opção 1): se a última linha não vazia da resposta
+   contém exatamente uma palavra e ela é um rótulo da forma ("...
+
+**right**"), esse é o rótulo
+   (motivo "last_line"). Vale para todos os modelos e condições. Motivação: o Sonnet 5.5 com raciocínio
+   adaptativo explica no texto final e responde na última linha;
+5. qualquer outra coisa -> invalid (conta como erro e é reportada como taxa separada).
 "The table is to the left" -> invalid (primeira palavra "the"). Para diagnóstico registramos `lenient`:
 o único rótulo válido que aparece em qualquer posição (ou None) - NUNCA usado nas métricas.
 
@@ -39,6 +45,15 @@ def parse_answer(text, form):
     return first, "ok", lenient
 
 
+def parse_last_line(text, form):
+    """Rótulo se a última linha não vazia for só um rótulo da forma; senão None."""
+    lines = [ln for ln in (text or "").splitlines() if ln.strip()]
+    if not lines:
+        return None
+    words = WORD.findall(re.sub(r"[*_`#]", " ", lines[-1].lower()))
+    return words[0] if len(words) == 1 and words[0] in LABELS[form] else None
+
+
 def parse_record(r):
     """Resultado final de um registro do log bruto (truncado/recusa/sem texto -> invalid).
 
@@ -46,12 +61,17 @@ def parse_record(r):
     falhar e houver exatamente um rótulo da forma na resposta, ele é usado (motivo "lenient_text_only").
     Sem imagem os modelos tendem a explicar antes de responder; o baseline mede viés, não formato.
     Risco conhecido: frases com sujeito trocado ("the B is to the left of the A") são lidas pela palavra.
-    Chamadas COM imagem continuam estritas."""
+    Ordem: estrito -> última linha (todas as condições, decisão de 2026-12-01) -> tolerante (só-texto).
+    Chamadas COM imagem nunca usam o tolerante."""
     if r.get("truncated"):
         return "invalid", "truncated", None
     if r.get("refusal"):
         return "invalid", "refusal", None
     label, why, lenient = parse_answer(r.get("final_text"), r["form"])
+    if label == "invalid" and why in ("first_word_not_label", "both_labels"):
+        last = parse_last_line(r.get("final_text"), r["form"])
+        if last:
+            return last, "last_line", lenient
     if label == "invalid" and lenient and r.get("image_variant") == "none":
         return lenient, "lenient_text_only", lenient
     return label, why, lenient

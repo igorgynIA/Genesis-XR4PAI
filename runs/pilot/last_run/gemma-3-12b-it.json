@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-01T00:14:18-03:00",
+  "max_usd": 1.0,
+  "spent_usd": 0.0,
+  "stopped_by_budget": false,
+  "fatal": [],
+  "argv": [
+    "scripts/eval/run.py",
+    "--run",
+    "runs/pilot",
+    "--models",
+    "gemma-3-12b-it",
+    "--max-usd",
+    "1"
+  ],
+  "model": "gemma-3-12b-it",
+  "stats": {
+    "cached": 252,
+    "new_calls": 0,
+    "errors": 0,
+    "cost_usd": 0.0
+  }
+}

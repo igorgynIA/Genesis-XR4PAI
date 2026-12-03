@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-01T00:03:25-03:00",
-  "max_usd": 8.0,
-  "spent_usd": 0.3128,
+  "at": "2026-12-01T00:10:34-03:00",
+  "max_usd": 0.01,
+  "spent_usd": 0.0,
   "stopped_by_budget": false,
   "fatal": [],
   "argv": [
@@ -9,16 +9,15 @@
     "--run",
     "runs/pilot",
     "--models",
-    "haiku-5-5,sonnet-5-5",
+    "haiku-5-5,sonnet-5-5,luna,terra",
     "--max-usd",
-    "8"
+    "0.01"
   ],
   "model": "sonnet-5-5",
   "stats": {
-    "cached": 0,
-    "new_calls": 252,
+    "cached": 252,
+    "new_calls": 0,
     "errors": 0,
-    "cost_usd": 0.2889739999999998,
-    "pending_left": 0
+    "cost_usd": 0.0
   }
 }

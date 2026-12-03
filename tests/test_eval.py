@@ -47,6 +47,17 @@ class TestParse(unittest.TestCase):
         trunc = {**base, "image_variant": "none", "truncated": True}
         self.assertEqual(parse_record(trunc)[0], "invalid")
 
+    def test_last_line_rule(self):
+        from parse import parse_record
+        rec = lambda t, form="forced_lr", var="orig": parse_record({"form": form, "final_text": t, "image_variant": var})
+        self.assertEqual(rec("The glass is to the right of the plate.\n\n**right**")[:2], ("right", "last_line"))
+        self.assertEqual(rec("Left of it, not right.\n\nleft")[:2], ("left", "last_line"))   # both_labels + última linha
+        self.assertEqual(rec("Sphere at left.\n\nyes", "yesno")[:2], ("yes", "last_line"))
+        self.assertEqual(rec("It is on the left.\nAnswer: left")[0], "invalid")   # última linha com 2 palavras
+        self.assertEqual(rec("It is on the left.\n\nup")[0], "invalid")           # não é rótulo da forma
+        self.assertEqual(rec("Right.")[:2], ("right", "ok"))                      # estrito tem prioridade
+        self.assertEqual(rec("It is left.\n\nright", var="none")[:2], ("right", "last_line"))  # antes do tolerante
+
     def test_label_sets_are_per_form(self):
         self.assertEqual(parse_answer("yes", "forced_lr")[0], "invalid")
         self.assertEqual(parse_answer("left", "yesno")[0], "invalid")

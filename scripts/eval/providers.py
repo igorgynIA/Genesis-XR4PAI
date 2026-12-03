@@ -13,6 +13,7 @@ RetryableError (429, 408/409, 5xx/529, conexão, timeout) é repetido pelo run.p
 Parte 2 (não implementada): provider "openai_compatible" (vLLM) = OpenAIChat com base_url do config.
 """
 import base64
+import re
 
 
 class FatalError(Exception):
@@ -93,7 +94,7 @@ class AnthropicProvider:
 
 
 class OpenAIProvider:
-    """Responses API. NÃO TESTADO com chamadas reais ainda (não faz parte do piloto)."""
+    """Responses API. Testado no piloto de 2026-12-01 (gpt-6-luna, gpt-6.1-terra: 504 chamadas, 0 erros)."""
 
     def __init__(self, m):
         import openai
@@ -174,10 +175,14 @@ class OpenAICompatProvider:
             content.append({"type": "image_url", "image_url": {
                 "url": "data:image/png;base64," + base64.standard_b64encode(png).decode("ascii")}})
         content.append({"type": "text", "text": prompt})
-        kw = {"model": m["model_id"], "messages": [{"role": "user", "content": content}],
-              "max_tokens": m["max_output_tokens"]}
+        messages = [{"role": "user", "content": content}]
+        if m.get("system_prompt"):                  # ex.: Cosmos-Reason1 liga o raciocínio pelo system prompt
+            messages.insert(0, {"role": "system", "content": m["system_prompt"]})
+        kw = {"model": m["model_id"], "messages": messages, "max_tokens": m["max_output_tokens"]}
         if m.get("temperature") is not None:
             kw["temperature"] = m["temperature"]
+        if m.get("chat_template_kwargs") is not None:   # ex.: {"enable_thinking": false}
+            kw["extra_body"] = {"chat_template_kwargs": m["chat_template_kwargs"]}
         try:
             r = await self.client.chat.completions.create(**kw)
         except (o.NotFoundError, o.BadRequestError, o.AuthenticationError) as e:
@@ -199,6 +204,12 @@ class OpenAICompatProvider:
             text = text.strip() or None
         elif text and text.lstrip().startswith("<think>"):   # cortado no meio do raciocínio
             reasoning, text = text, None
+        raw_text, answer_tag_found = text, None
+        if m.get("answer_tag") and text:           # formato <answer>...</answer>: só o conteúdo vai ao parser
+            mt = re.search(r"<answer>(.*?)(?:</answer>|$)", text, re.S)
+            answer_tag_found = bool(mt)
+            if mt:
+                text = mt.group(1).strip() or None
         u = r.usage
         det = getattr(u, "completion_tokens_details", None)
         rt = getattr(det, "reasoning_tokens", None) if det else None
@@ -212,7 +223,8 @@ class OpenAICompatProvider:
                 "output_tokens": u.completion_tokens, "reasoning_tokens": rt if rt is not None else 0,
                 "reasoning_tokens_source": src if reasoning else "none",
                 "thinking_blocks": 1 if reasoning else 0, "reasoning_summary": reasoning,
-                "provider_model": r.model, "request_id": r.id}
+                "provider_model": r.model, "request_id": r.id,
+                **({"raw_final_text": raw_text, "answer_tag_found": answer_tag_found} if m.get("answer_tag") else {})}
 
 
 def make_provider(m):

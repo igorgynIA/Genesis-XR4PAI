@@ -206,7 +206,12 @@ def main():
     md.append("`acc só texto` usa parse TOLERANTE quando o estrito falha (rótulo único na resposta; opção b). "
               "Respostas assim pontuadas: " + ", ".join(
                   f"{k} {sum(r['parse_reason'] == 'lenient_text_only' for r in data[k])}" for k in keys)
-              + ". Chamadas com imagem: parse estrito.\n")
+              + ".")
+    md.append("Regra da última linha (rótulo sozinho na última linha; todas as condições; decisão de 2026-12-01). "
+              "Respostas assim pontuadas (com imagem / só texto): " + ", ".join(
+                  f"{k} {sum(r['parse_reason'] == 'last_line' and r['image_variant'] != 'none' for r in data[k])}"
+                  f"/{sum(r['parse_reason'] == 'last_line' and r['image_variant'] == 'none' for r in data[k])}"
+                  for k in keys) + ".\n")
 
     md.append("## Controle vertical (above/below não muda no espelho)\n")
     md.append("| modelo | acc orig | acc flip | estabilidade (mesma resposta) | acc só texto | inválidas |")

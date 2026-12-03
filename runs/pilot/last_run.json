@@ -1,23 +1,15 @@
 {
-  "at": "2026-12-01T00:03:25-03:00",
-  "max_usd": 8.0,
-  "spent_usd": 0.3128,
+  "at": "2026-12-02T17:28:46-03:00",
+  "max_usd": 0.01,
+  "spent_usd": 0.0,
   "stopped_by_budget": false,
   "fatal": [],
   "models": {
-    "haiku-5-5": {
-      "cached": 0,
-      "new_calls": 252,
+    "opus-5-5": {
+      "cached": 252,
+      "new_calls": 0,
       "errors": 0,
-      "cost_usd": 0.023831700000000004,
-      "pending_left": 0
-    },
-    "sonnet-5-5": {
-      "cached": 0,
-      "new_calls": 252,
-      "errors": 0,
-      "cost_usd": 0.2889739999999998,
-      "pending_left": 0
+      "cost_usd": 0.0
     }
   },
   "argv": [
@@ -25,8 +17,8 @@
     "--run",
     "runs/pilot",
     "--models",
-    "haiku-5-5,sonnet-5-5",
+    "opus-5-5",
     "--max-usd",
-    "8"
+    "0.01"
   ]
 }

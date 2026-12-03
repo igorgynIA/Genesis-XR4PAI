@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-02T16:47:14-03:00",
+  "max_usd": 0.01,
+  "spent_usd": 0.0,
+  "stopped_by_budget": false,
+  "fatal": [],
+  "argv": [
+    "scripts/eval/run.py",
+    "--run",
+    "runs/full",
+    "--models",
+    "sonnet-5-5,terra",
+    "--max-usd",
+    "0.01"
+  ],
+  "model": "sonnet-5-5",
+  "stats": {
+    "cached": 11262,
+    "new_calls": 0,
+    "errors": 0,
+    "cost_usd": 0.0
+  }
+}
